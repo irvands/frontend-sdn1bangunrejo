@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDN 1 Bangunrejo - Sekolah Dasar Modern & Berkualitas</title>
+    <meta name="description" content="SDN 1 Bangunrejo adalah sekolah dasar negeri yang mengutamakan pendidikan berkualitas dengan fasilitas modern dan tenaga pengajar profesional.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts - Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef9ff',
+                            100: '#dcf3ff',
+                            200: '#b2e8ff',
+                            300: '#6dd8ff',
+                            400: '#20c4ff',
+                            500: '#00a8f3',
+                            600: '#0086d1',
+                            700: '#006aa9',
+                            800: '#005a8b',
+                            900: '#064b73',
+                            950: '#042f4c',
+                        },
+                        accent: {
+                            50: '#fff7ed',
+                            100: '#ffeed4',
+                            200: '#ffd9a8',
+                            300: '#ffbd71',
+                            400: '#ff9538',
+                            500: '#ff7711',
+                            600: '#f05c07',
+                            700: '#c74408',
+                            800: '#9e360f',
+                            900: '#7f2f10',
+                            950: '#451506',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0086d1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #006aa9;
+        }
+        
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.8);
+        }
+        
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #0086d1 0%, #00a8f3 50%, #ff7711 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Hero Background */
+        .hero-gradient {
+            background: linear-gradient(135deg, #eef9ff 0%, #dcf3ff 50%, #fff7ed 100%);
+        }
+        .dark .hero-gradient {
+            background: linear-gradient(135deg, #042f4c 0%, #064b73 50%, #451506 100%);
+        }
+        
+        /* Card Hover Effect */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 134, 209, 0.15);
+        }
+        .dark .card-hover:hover {
+            box-shadow: 0 20px 40px rgba(0, 168, 243, 0.1);
+        }
+        
+        /* Counter Animation */
+        .counter {
+            transition: all 0.3s ease;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        /* Image Gallery */
+        .gallery-item {
+            overflow: hidden;
+        }
+        .gallery-item img {
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Form Focus */
+        .form-input:focus {
+            outline: none;
+            border-color: #0086d1;
+            box-shadow: 0 0 0 3px rgba(0, 134, 209, 0.1);
+        }
+        
+        /* Button Shine Effect */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+    </style>
+</head>
+<body class="font-poppins bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-300 overflow-x-hidden">
+    
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass border-b border-slate-200/50 dark:border-slate-700/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 lg:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg">
+                        <i data-lucide="graduation-cap" class="w-6 h-6 lg:w-7 lg:h-7 text-white"></i>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="text-lg lg:text-xl font-bold text-slate-800 dark:text-white">SDN 1 Bangunrejo</h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 -mt-1">Sekolah Dasar Negeri</p>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#beranda" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Beranda</a>
+                    <a href="#profil" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Profil</a>
+                    <a href="#visi-misi" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Visi & Misi</a>
+                    <a href="#ekstrakurikuler" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Ekstrakurikuler</a>
+                    <a href="#galeri" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Galeri</a>
+                    <a href="#berita" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">Berita</a>
+                    <a href="#ppdb" class="px-5 py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white text-sm font-semibold rounded-full hover:from-primary-600 hover:to-primary-700 transition-all shadow-lg shadow-primary-500/25 btn-shine">
+                        Daftar PPDB
+                    </a>
+                </div>
+                
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <!-- Dark Mode Toggle -->
+                    <button id="darkModeToggle" class="p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Toggle dark mode">
+                        <i data-lucide="sun" class="w-5 h-5 text-slate-600 dark:text-slate-300 dark:hidden"></i>
+                        <i data-lucide="moon" class="w-5 h-5 text-slate-600 dark:text-slate-300 hidden dark:block"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Open menu">
+                        <i data-lucide="menu" class="w-5 h-5 text-slate-600 dark:text-slate-300"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 h-full w-80 max-w-full bg-white dark:bg-slate-900 z-[60] shadow-2xl lg:hidden overflow-y-auto">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-xl font-bold text-slate-800 dark:text-white">Menu</h2>
+                <button id="closeMobileMenu" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label="Close menu">
+                    <i data-lucide="x" class="w-5 h-5 text-slate-600 dark:text-slate-300"></i>
+                </button>
+            </div>
+            <div class="flex flex-col gap-4">
+                <a href="#beranda" class="mobile-link py-3 px-4 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors font-medium">Beranda</a>
+                <a href="#profil" class="mobile-link py-3 px-4 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors font-medium">Profil</a>
+                <a href="#visi-misi" class="mobile-link py-3 px-4 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors font-medium">Visi & Misi</a>
+                <a href="#ekstrakurikuler" class="mobile-link py-3 px-4 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors font-medium">Ekstrakurikuler</a>
+                <a href="#galeri" class="mobile-link py-3 px-4 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors font-medium">Galeri</a>
+                <a href="#berita" class="mobile-link py-3 px-4 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors font-medium">Berita</a>
+                <a href="#ppdb" class="mobile-link mt-4 py-3 px-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white text-center font-semibold rounded-xl shadow-lg">Daftar PPDB</a>
+            </div>
+        </div>
+    </div>
+    <div id="mobileMenuOverlay" class="fixed inset-0 bg-black/50 z-[55] hidden lg:hidden"></div>
+    
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-gradient min-h-screen flex items-center pt-20 relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 left-0 sm:left-10 w-72 h-72 bg-primary-400/20 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 right-0 sm:right-10 w-72 sm:w-96 h-72 sm:h-96 bg-accent-400/20 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-6 fade-in-up">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Sekolah Unggulan 2026</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6 fade-in-up" style="animation-delay: 0.1s;">
+                        Membangun <span class="gradient-text">Generasi</span> Cemerlang
+                    </h1>
+                    <p class="text-lg lg:text-xl text-slate-600 dark:text-slate-300 mb-8 leading-relaxed fade-in-up" style="animation-delay: 0.2s;">
+                        SDN 1 Bangunrejo berkomitmen menciptakan lingkungan belajar yang inovatif, menyenangkan, dan membentuk karakter siswa yang unggul untuk masa depan.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start fade-in-up" style="animation-delay: 0.3s;">
+                        <a href="#ppdb" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold rounded-full hover:from-primary-600 hover:to-primary-700 transition-all shadow-xl shadow-primary-500/30 btn-shine">
+                            <span>Daftar Sekarang</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#profil" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white dark:bg-slate-800 text-slate-800 dark:text-white font-semibold rounded-full border border-slate-200 dark:border-slate-700 hover:border-primary-500 dark:hover:border-primary-500 transition-all shadow-lg">
+                            <i data-lucide="play-circle" class="w-5 h-5"></i>
+                            <span>Lihat Profil</span>
+                        </a>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-6 mt-12 fade-in-up" style="animation-delay: 0.4s;">
+                        <div class="text-center lg:text-left">
+                            <h3 class="text-3xl lg:text-4xl font-bold text-primary-600 dark:text-primary-400">30+</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Tahun Pengalaman</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <h3 class="text-3xl lg:text-4xl font-bold text-primary-600 dark:text-primary-400">A</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Akreditasi</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <h3 class="text-3xl lg:text-4xl font-bold text-primary-600 dark:text-primary-400">500+</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Alumni Sukses</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative fade-in-up overflow-visible" style="animation-delay: 0.3s;">
+                    <div class="relative z-10">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop" alt="Siswa SDN 1 Bangunrejo" class="rounded-3xl shadow-2xl w-full object-cover float-animation">
+                    </div>
+                    <!-- Floating Cards -->
+                    <div class="absolute -bottom-6 left-0 sm:-left-6 bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-xl z-20 float-animation" style="animation-delay: 0.5s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-green-100 dark:bg-green-900/50 rounded-full flex items-center justify-center">
+                                <i data-lucide="trophy" class="w-6 h-6 text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-white">100+ Prestasi</p>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Tingkat Nasional</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute -top-6 right-0 sm:-right-6 bg-white dark:bg-slate-800 p-4 rounded-2xl shadow-xl z-20 float-animation" style="animation-delay: 1s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-accent-100 dark:bg-accent-900/50 rounded-full flex items-center justify-center">
+                                <i data-lucide="users" class="w-6 h-6 text-accent-600 dark:text-accent-400"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-800 dark:text-white">450+ Siswa</p>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Aktif Belajar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+            <a href="#profil" class="flex flex-col items-center gap-2 text-slate-400 dark:text-slate-500 hover:text-primary-500 transition-colors">
+                <span class="text-sm font-medium">Scroll</span>
+                <i data-lucide="chevron-down" class="w-5 h-5"></i>
+            </a>
+        </div>
+    </section>
+    
+    <!-- Profil Section -->
+    <section id="profil" class="py-20 lg:py-32 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="relative reveal overflow-hidden sm:overflow-visible">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&h=700&fit=crop" alt="Gedung SDN 1 Bangunrejo" class="rounded-3xl shadow-xl w-full object-cover">
+                        <div class="absolute inset-0 rounded-3xl bg-gradient-to-t from-primary-900/50 to-transparent"></div>
+                    </div>
+                    <div class="hidden sm:block absolute -bottom-8 -right-8 w-48 h-48 bg-primary-100 dark:bg-primary-900/30 rounded-3xl -z-10"></div>
+                    <div class="hidden sm:block absolute -top-8 -left-8 w-32 h-32 bg-accent-100 dark:bg-accent-900/30 rounded-full -z-10"></div>
+                </div>
+                
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-6">
+                        <i data-lucide="school" class="w-4 h-4"></i>
+                        <span>Tentang Kami</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-6 leading-tight">
+                        Profil <span class="gradient-text">SDN 1 Bangunrejo</span>
+                    </h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                        SDN 1 Bangunrejo didirikan pada tahun 1985 dan telah menjadi salah satu sekolah dasar negeri terbaik di wilayah kami. Dengan pengalaman lebih dari 30 tahun, kami terus berinovasi dalam memberikan pendidikan berkualitas.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+                        Kami memiliki fasilitas lengkap termasuk laboratorium komputer, perpustakaan modern, ruang seni, lapangan olahraga, dan taman belajar outdoor. Tenaga pengajar kami terdiri dari guru-guru berpengalaman dan bersertifikasi profesional.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-green-100 dark:bg-green-900/50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 dark:text-white">Akreditasi A</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Standar nasional</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="book-open" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 dark:text-white">Kurikulum Merdeka</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Pembelajaran modern</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-purple-100 dark:bg-purple-900/50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="laptop" class="w-5 h-5 text-purple-600 dark:text-purple-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 dark:text-white">Digital Learning</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Lab komputer lengkap</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 bg-amber-100 dark:bg-amber-900/50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="heart" class="w-5 h-5 text-amber-600 dark:text-amber-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 dark:text-white">Pendidikan Karakter</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Membentuk akhlak mulia</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="#kontak" class="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 font-semibold hover:gap-4 transition-all">
+                        <span>Hubungi Kami</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Visi Misi Section -->
+    <section id="visi-misi" class="py-20 lg:py-32 bg-slate-50 dark:bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-6">
+                    <i data-lucide="target" class="w-4 h-4"></i>
+                    <span>Tujuan Kami</span>
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-4">
+                    Visi & <span class="gradient-text">Misi</span>
+                </h2>
+                <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+                    Komitmen kami untuk menciptakan generasi penerus bangsa yang cerdas, berkarakter, dan siap menghadapi tantangan masa depan.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Visi -->
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 lg:p-10 shadow-xl card-hover reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-primary-500/30">
+                        <i data-lucide="eye" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl lg:text-3xl font-bold text-slate-800 dark:text-white mb-4">Visi</h3>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+                        "Terwujudnya peserta didik yang beriman, bertaqwa, berakhlak mulia, cerdas, terampil, mandiri, dan berwawasan lingkungan serta mampu bersaing di era global."
+                    </p>
+                </div>
+                
+                <!-- Misi -->
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 lg:p-10 shadow-xl card-hover reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-accent-500 to-accent-600 rounded-2xl flex items-center justify-center mb-6 shadow-lg shadow-accent-500/30">
+                        <i data-lucide="flag" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h3 class="text-2xl lg:text-3xl font-bold text-slate-800 dark:text-white mb-4">Misi</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 text-slate-600 dark:text-slate-300">
+                            <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+                            <span>Menyelenggarakan pendidikan yang berkualitas berbasis imtaq dan iptek</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-600 dark:text-slate-300">
+                            <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+                            <span>Mengembangkan potensi siswa melalui kegiatan akademik dan non-akademik</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-600 dark:text-slate-300">
+                            <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+                            <span>Membentuk karakter siswa yang berakhlak mulia dan berjiwa nasionalis</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-600 dark:text-slate-300">
+                            <i data-lucide="check" class="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5"></i>
+                            <span>Menciptakan lingkungan sekolah yang hijau, bersih, dan sehat</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Statistik Section -->
+    <section class="py-20 lg:py-28 bg-gradient-to-r from-primary-600 to-primary-700 dark:from-primary-800 dark:to-primary-900 relative overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-0 left-0 w-full h-full" style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 80 80%22><circle cx=%2240%22 cy=%2240%22 r=%2230%22 fill=%22white%22 fill-opacity=%220.1%22/></svg>'); background-size: 80px 80px;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 reveal">
+                <h2 class="text-3xl lg:text-5xl font-bold text-white mb-4">SDN 1 Bangunrejo dalam Angka</h2>
+                <p class="text-lg text-primary-100">Pencapaian dan kebanggaan kami selama bertahun-tahun</p>
+            </div>
+            
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 reveal">
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 lg:p-8 text-center border border-white/20">
+                    <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="users" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-4xl lg:text-5xl font-bold text-white mb-2 counter" data-target="456">0</h3>
+                    <p class="text-primary-100 font-medium">Total Siswa</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 lg:p-8 text-center border border-white/20">
+                    <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="user-check" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-4xl lg:text-5xl font-bold text-white mb-2 counter" data-target="28">0</h3>
+                    <p class="text-primary-100 font-medium">Guru Profesional</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 lg:p-8 text-center border border-white/20">
+                    <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="trophy" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-4xl lg:text-5xl font-bold text-white mb-2 counter" data-target="125">0</h3>
+                    <p class="text-primary-100 font-medium">Prestasi Diraih</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 lg:p-8 text-center border border-white/20">
+                    <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="calendar" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <h3 class="text-4xl lg:text-5xl font-bold text-white mb-2 counter" data-target="39">0</h3>
+                    <p class="text-primary-100 font-medium">Tahun Berdiri</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Ekstrakurikuler Section -->
+    <section id="ekstrakurikuler" class="py-20 lg:py-32 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 rounded-full text-sm font-medium mb-6">
+                    <i data-lucide="palette" class="w-4 h-4"></i>
+                    <span>Kegiatan Siswa</span>
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-4">
+                    Program <span class="gradient-text">Ekstrakurikuler</span>
+                </h2>
+                <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+                    Berbagai kegiatan untuk mengembangkan bakat, minat, dan potensi siswa di luar jam pelajaran.
+                </p>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Card 1 -->
+                <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551966775-a4ddc8df052b?w=400&h=300&fit=crop" alt="Pramuka" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full">Wajib</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2">Pramuka</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">Membentuk karakter disiplin, mandiri, dan jiwa kepemimpinan siswa.</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Setiap Jumat, 14:00 - 16:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1461896836934- voices?w=400&h=300&fit=crop" alt="Seni Tari" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=400&h=300&fit=crop'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-primary-500 text-white text-xs font-semibold rounded-full">Seni</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2">Seni Tari</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">Melestarikan budaya Indonesia melalui tarian tradisional dan modern.</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Setiap Rabu, 14:00 - 16:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=300&fit=crop" alt="Olahraga" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-accent-500 text-white text-xs font-semibold rounded-full">Olahraga</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2">Futsal & Badminton</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">Mengembangkan bakat olahraga dan sportivitas siswa.</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Setiap Selasa & Kamis, 15:00 - 17:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop" alt="Robotik" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=400&h=300&fit=crop'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-blue-500 text-white text-xs font-semibold rounded-full">STEM</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2">Robotik & Coding</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">Mengenalkan teknologi dan pemrograman sejak dini.</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Setiap Sabtu, 08:00 - 10:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=400&h=300&fit=crop" alt="Seni Musik" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-purple-500 text-white text-xs font-semibold rounded-full">Seni</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2">Seni Musik</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">Belajar alat musik tradisional dan modern bersama instruktur berpengalaman.</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Setiap Senin, 14:00 - 16:00</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover reveal">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=400&h=300&fit=crop" alt="English Club" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="px-3 py-1 bg-teal-500 text-white text-xs font-semibold rounded-full">Bahasa</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2">English Club</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4">Meningkatkan kemampuan berbahasa Inggris melalui kegiatan menyenangkan.</p>
+                        <div class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+                            <i data-lucide="clock" class="w-4 h-4"></i>
+                            <span>Setiap Rabu, 14:00 - 15:30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Galeri Section -->
+    <section id="galeri" class="py-20 lg:py-32 bg-slate-50 dark:bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-6">
+                    <i data-lucide="image" class="w-4 h-4"></i>
+                    <span>Dokumentasi</span>
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-4">
+                    Galeri <span class="gradient-text">Kegiatan</span>
+                </h2>
+                <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+                    Momen-momen berharga dari berbagai kegiatan dan prestasi siswa kami.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 reveal">
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg col-span-2 row-span-2">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600&h=600&fit=crop" alt="Kegiatan Belajar" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=300&h=300&fit=crop" alt="Upacara Bendera" class="w-full h-full object-cover aspect-square">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?w=300&h=300&fit=crop" alt="Kegiatan Olahraga" class="w-full h-full object-cover aspect-square">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=300&h=300&fit=crop" alt="Pembelajaran di Kelas" class="w-full h-full object-cover aspect-square">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=300&h=300&fit=crop" alt="Perpustakaan" class="w-full h-full object-cover aspect-square">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg col-span-2">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&h=300&fit=crop" alt="Wisuda" class="w-full h-48 object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=300&h=300&fit=crop" alt="Lab Komputer" class="w-full h-full object-cover aspect-square">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden shadow-lg">
+                    <img src="https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?w=300&h=300&fit=crop" alt="Kegiatan Seni" class="w-full h-full object-cover aspect-square">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimoni Section -->
+    <section class="py-20 lg:py-32 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 rounded-full text-sm font-medium mb-6">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>Testimoni</span>
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-4">
+                    Kata Mereka <span class="gradient-text">Tentang Kami</span>
+                </h2>
+                <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+                    Pendapat dari orang tua, siswa, dan alumni tentang pengalaman belajar di SDN 1 Bangunrejo.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 reveal">
+                <!-- Testimoni 1 -->
+                <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 lg:p-8 card-hover">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                        "Anak saya sangat senang bersekolah di sini. Guru-gurunya sangat perhatian dan metode pembelajarannya menyenangkan. Sangat recommended untuk para orang tua!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop" alt="Ibu Ratna" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-slate-800 dark:text-white">Ibu Ratna Dewi</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Orang Tua Siswa Kelas 5</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimoni 2 -->
+                <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 lg:p-8 card-hover">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                        "Saya alumni SDN 1 Bangunrejo tahun 2015. Fondasi pendidikan yang saya dapat dari sekolah ini sangat membantu saya hingga sekarang. Terima kasih Bapak/Ibu Guru!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop" alt="Ahmad Rizki" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-slate-800 dark:text-white">Ahmad Rizki</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Alumni Angkatan 2015</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimoni 3 -->
+                <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 lg:p-8 card-hover">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
+                        "Aku suka sekolah di sini karena banyak teman dan gurunya baik-baik. Pelajarannya tidak membosankan dan ada banyak kegiatan seru!"
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=100&h=100&fit=crop" alt="Zahra" class="w-12 h-12 rounded-full object-cover">
+                        <div>
+                            <h4 class="font-semibold text-slate-800 dark:text-white">Zahra Putri</h4>
+                            <p class="text-sm text-slate-500 dark:text-slate-400">Siswa Kelas 6</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Berita Section -->
+    <section id="berita" class="py-20 lg:py-32 bg-slate-50 dark:bg-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-6">
+                    <i data-lucide="newspaper" class="w-4 h-4"></i>
+                    <span>Informasi Terkini</span>
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-4">
+                    Berita <span class="gradient-text">Terbaru</span>
+                </h2>
+                <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+                    Ikuti perkembangan terbaru dari SDN 1 Bangunrejo.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 reveal">
+                <!-- Berita 1 -->
+                <article class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=400&h=250&fit=crop" alt="Lomba Sains" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-primary-500 text-white text-xs font-semibold rounded-full">Prestasi</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400 mb-3">
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                15 Mei 2026
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2 line-clamp-2">Siswa SDN 1 Bangunrejo Raih Juara 1 Olimpiade Sains Tingkat Provinsi</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4 line-clamp-3">
+                            Muhammad Farel, siswa kelas 6, berhasil meraih medali emas dalam Olimpiade Sains Nasional tingkat provinsi kategori IPA.
+                        </p>
+                        <a href="#" class="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 font-semibold text-sm hover:gap-3 transition-all">
+                            Baca Selengkapnya
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Berita 2 -->
+                <article class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560439514-4e9645039924?w=400&h=250&fit=crop" alt="PPDB 2026" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-accent-500 text-white text-xs font-semibold rounded-full">Pengumuman</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400 mb-3">
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                10 Mei 2026
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2 line-clamp-2">Pendaftaran PPDB 2026/2027 Telah Dibuka!</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4 line-clamp-3">
+                            Pendaftaran siswa baru tahun ajaran 2026/2027 telah resmi dibuka. Segera daftarkan putra-putri Anda sebelum kuota penuh.
+                        </p>
+                        <a href="#ppdb" class="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 font-semibold text-sm hover:gap-3 transition-all">
+                            Daftar Sekarang
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </article>
+                
+                <!-- Berita 3 -->
+                <article class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg card-hover group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=400&h=250&fit=crop" alt="Kunjungan Industri" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 bg-green-500 text-white text-xs font-semibold rounded-full">Kegiatan</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400 mb-3">
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                5 Mei 2026
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2 line-clamp-2">Kunjungan Edukasi ke Museum Nasional Jakarta</h3>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm mb-4 line-clamp-3">
+                            Siswa kelas 5 dan 6 mengikuti kegiatan kunjungan edukasi ke Museum Nasional untuk mempelajari sejarah Indonesia.
+                        </p>
+                        <a href="#" class="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 font-semibold text-sm hover:gap-3 transition-all">
+                            Baca Selengkapnya
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    
+    <!-- PPDB Section -->
+    <section id="ppdb" class="py-20 lg:py-32 bg-white dark:bg-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="reveal">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 bg-accent-100 dark:bg-accent-900/50 text-accent-700 dark:text-accent-300 rounded-full text-sm font-medium mb-6">
+                        <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                        <span>Pendaftaran Siswa Baru</span>
+                    </div>
+                    <h2 class="text-3xl lg:text-5xl font-bold text-slate-800 dark:text-white mb-6 leading-tight">
+                        PPDB <span class="gradient-text">2026/2027</span>
+                    </h2>
+                    <p class="text-lg text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
+                        Daftarkan putra-putri Anda untuk menjadi bagian dari keluarga besar SDN 1 Bangunrejo. Pendaftaran online dibuka dari tanggal 1 Mei - 30 Juni 2026.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                            <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="file-text" class="w-5 h-5 text-primary-600 dark:text-primary-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 dark:text-white">Persyaratan</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Akta kelahiran, KK, foto 3x4, dan formulir pendaftaran</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                            <div class="w-10 h-10 bg-green-100 dark:bg-green-900/50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="calendar-check" class="w-5 h-5 text-green-600 dark:text-green-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 dark:text-white">Jadwal Seleksi</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Pengumuman hasil seleksi: 15 Juli 2026</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-xl">
+                            <div class="w-10 h-10 bg-accent-100 dark:bg-accent-900/50 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="phone" class="w-5 h-5 text-accent-600 dark:text-accent-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-slate-800 dark:text-white">Informasi Lebih Lanjut</h4>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Hubungi: (021) 123-4567 atau WhatsApp: 0812-3456-7890</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <div class="bg-slate-50 dark:bg-slate-800 rounded-3xl p-6 lg:p-10 shadow-xl">
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-6">Form Pendaftaran Online</h3>
+                        <form id="ppdbForm" class="space-y-5">
+                            <div>
+                                <label for="nama" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Nama Lengkap Calon Siswa</label>
+                                <input type="text" id="nama" name="nama" required class="form-input w-full px-4 py-3 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl text-slate-800 dark:text-white placeholder-slate-400 transition-all" placeholder="Masukkan nama lengkap">
+                            </div>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="tanggalLahir" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Tanggal Lahir</label>
+                                    <input type="date" id="tanggalLahir" name="tanggalLahir" required class="form-input w-full px-4 py-3 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl text-slate-800 dark:text-white transition-all">
+                                </div>
+                                <div>
+                                    <label for="jenisKelamin" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Jenis Kelamin</label>
+                                    <select id="jenisKelamin" name="jenisKelamin" required class="form-input w-full px-4 py-3 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl text-slate-800 dark:text-white transition-all">
+                                        <option value="">Pilih</option>
+                                        <option value="L">Laki-laki</option>
+                                        <option value="P">Perempuan</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="namaOrtu" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Nama Orang Tua/Wali</label>
+                                <input type="text" id="namaOrtu" name="namaOrtu" required class="form-input w-full px-4 py-3 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl text-slate-800 dark:text-white placeholder-slate-400 transition-all" placeholder="Masukkan nama orang tua/wali">
+                            </div>
+                            <div>
+                                <label for="noHp" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">No. HP/WhatsApp</label>
+                                <input type="tel" id="noHp" name="noHp" required class="form-input w-full px-4 py-3 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl text-slate-800 dark:text-white placeholder-slate-400 transition-all" placeholder="08xx-xxxx-xxxx">
+                            </div>
+                            <div>
+                                <label for="alamat" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Alamat Lengkap</label>
+                                <textarea id="alamat" name="alamat" rows="3" required class="form-input w-full px-4 py-3 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl text-slate-800 dark:text-white placeholder-slate-400 transition-all resize-none" placeholder="Masukkan alamat lengkap"></textarea>
+                            </div>
+                            <button type="submit" class="w-full py-4 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold rounded-xl hover:from-primary-600 hover:to-primary-700 transition-all shadow-lg shadow-primary-500/30 btn-shine">
+                                <span class="flex items-center justify-center gap-2">
+                                    <i data-lucide="send" class="w-5 h-5"></i>
+                                    Kirim Pendaftaran
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer id="kontak" class="bg-slate-900 dark:bg-slate-950 text-white pt-20 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12">
+                <!-- Brand -->
+                <div class="lg:col-span-1">
+                    <a href="#" class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl flex items-center justify-center shadow-lg">
+                            <i data-lucide="graduation-cap" class="w-7 h-7 text-white"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold text-white">SDN 1 Bangunrejo</h2>
+                            <p class="text-sm text-slate-400">Sekolah Dasar Negeri</p>
+                        </div>
+                    </a>
+                    <p class="text-slate-400 mb-6 leading-relaxed">
+                        Membangun generasi cerdas, berkarakter, dan siap menghadapi tantangan masa depan.
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors" aria-label="Facebook">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors" aria-label="Instagram">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-primary-600 rounded-lg flex items-center justify-center transition-colors" aria-label="YouTube">
+                            <i data-lucide="youtube" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-6">Tautan Cepat</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#beranda" class="text-slate-400 hover:text-primary-400 transition-colors">Beranda</a></li>
+                        <li><a href="#profil" class="text-slate-400 hover:text-primary-400 transition-colors">Profil Sekolah</a></li>
+                        <li><a href="#visi-misi" class="text-slate-400 hover:text-primary-400 transition-colors">Visi & Misi</a></li>
+                        <li><a href="#ekstrakurikuler" class="text-slate-400 hover:text-primary-400 transition-colors">Ekstrakurikuler</a></li>
+                        <li><a href="#galeri" class="text-slate-400 hover:text-primary-400 transition-colors">Galeri</a></li>
+                        <li><a href="#ppdb" class="text-slate-400 hover:text-primary-400 transition-colors">PPDB Online</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Jam Operasional -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-6">Jam Operasional</h3>
+                    <ul class="space-y-3 text-slate-400">
+                        <li class="flex justify-between">
+                            <span>Senin - Kamis</span>
+                            <span>07:00 - 14:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Jumat</span>
+                            <span>07:00 - 11:30</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sabtu (Ekskul)</span>
+                            <span>08:00 - 12:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Minggu</span>
+                            <span>Libur</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-6">Kontak Kami</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-primary-400 flex-shrink-0 mt-0.5"></i>
+                            <span class="text-slate-400">Jl. Pendidikan No. 123, Bangunrejo, Kota Bangunrejo, 12345</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-primary-400 flex-shrink-0"></i>
+                            <span class="text-slate-400">(021) 123-4567</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-primary-400 flex-shrink-0"></i>
+                            <span class="text-slate-400">info@sdn1bangunrejo.sch.id</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Bottom Bar -->
+            <div class="pt-8 border-t border-slate-800">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-slate-500 text-sm text-center sm:text-left">
+                        &copy; 2026 SDN 1 Bangunrejo. Hak Cipta Dilindungi.
+                    </p>
+                    <p class="text-slate-500 text-sm">
+                        Dibuat dengan <i data-lucide="heart" class="w-4 h-4 inline text-red-500"></i> untuk pendidikan Indonesia
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 w-12 h-12 bg-primary-600 hover:bg-primary-700 text-white rounded-full shadow-lg shadow-primary-500/30 flex items-center justify-center transition-all duration-300 opacity-0 invisible z-50" aria-label="Back to top">
+        <i data-lucide="chevron-up" class="w-6 h-6"></i>
+    </button>
+    
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Dark Mode Toggle
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference or default to light
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        }
+        
+        darkModeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+        });
+        
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenuOverlay.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeMobileMenuFn() {
+            mobileMenu.classList.remove('active');
+            mobileMenuOverlay.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+        
+        mobileMenuBtn.addEventListener('click', openMobileMenu);
+        closeMobileMenu.addEventListener('click', closeMobileMenuFn);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenuFn);
+        mobileLinks.forEach(link => link.addEventListener('click', closeMobileMenuFn));
+        
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+        
+        // Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        function reveal() {
+            revealElements.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const revealPoint = 150;
+                
+                if (elementTop < windowHeight - revealPoint) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', reveal);
+        reveal(); // Initial check
+        
+        // Counter Animation
+        const counters = document.querySelectorAll('.counter');
+        let countersStarted = false;
+        
+        function animateCounters() {
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.textContent = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+        
+        function checkCounters() {
+            if (countersStarted) return;
+            
+            const countersSection = document.querySelector('.counter');
+            if (countersSection) {
+                const sectionTop = countersSection.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (sectionTop < windowHeight - 100) {
+                    countersStarted = true;
+                    animateCounters();
+                }
+            }
+        }
+        
+        window.addEventListener('scroll', checkCounters);
+        checkCounters();
+        
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Form Submission
+        const ppdbForm = document.getElementById('ppdbForm');
+        ppdbForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(ppdbForm);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            alert('Terima kasih! Pendaftaran Anda telah berhasil dikirim.\n\nKami akan menghubungi Anda melalui WhatsApp untuk informasi selanjutnya.');
+            
+            // Reset form
+            ppdbForm.reset();
+        });
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
